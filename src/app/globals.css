@@ -1,0 +1,159 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./";
+
+/* Tailwind theme: color tokens (so bg-primary/text-foreground resolve to our vars) +
+   breakpoints. @theme inline keeps the var() reference (theme-swappable at runtime). */
+@theme inline {
+  --breakpoint-vp375: 375px;
+  --breakpoint-vp768: 768px;
+  --breakpoint-vp1280: 1280px;
+  --breakpoint-vp1920: 1920px;
+  --breakpoint-md: 572px;
+  --breakpoint-lg: 1025px;
+  --breakpoint-2xl: 1601px;
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-color-002: var(--color-002);
+  --color-color-001: var(--color-001);
+  --color-primary: var(--primary);
+  --color-clr-0: var(--clr-0);
+  --color-color-003: var(--color-003);
+  --color-border: var(--border);
+  --color-clr-1: var(--clr-1);
+  --color-color-004: var(--color-004);
+  --color-clr-2: var(--clr-2);
+  --color-color-006: var(--color-006);
+  --color-clr-3: var(--clr-3);
+  --color-clr-4: var(--clr-4);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-color-005: var(--color-005);
+  --color-accent: var(--accent);
+  --color-clr-5: var(--clr-5);
+  --color-surface: var(--surface);
+  --color-clr-6: var(--clr-6);
+  --color-clr-7: var(--clr-7);
+  --color-clr-8: var(--clr-8);
+  --color-clr-9: var(--clr-9);
+  --color-color-007: var(--color-007);
+  --color-clr-10: var(--clr-10);
+  --color-clr-11: var(--clr-11);
+  --color-clr-12: var(--clr-12);
+}
+
+/* Design tokens (values). */
+:root {
+  --background: rgb(255, 248, 247);
+  --foreground: rgb(42, 18, 21);
+  --primary: rgb(153, 27, 27);
+  --accent: rgba(153, 27, 27, 0.14);
+  --border: rgb(229, 231, 235);
+  --muted-foreground: rgb(110, 74, 79);
+  --surface: rgba(255, 255, 255, 0.15);
+  --color-001: rgb(255, 255, 255);
+  --color-002: rgba(220, 38, 38, 0.22);
+  --color-003: rgba(153, 27, 27, 0.1);
+  --color-004: rgb(185, 28, 28);
+  --color-005: rgba(153, 27, 27, 0.25);
+  --color-006: rgb(229, 169, 60);
+  --color-007: rgba(255, 255, 255, 0.85);
+}
+
+:root {
+  /* fonts */
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif, system-ui, -apple-system, sans-serif;
+  --font-001: "Playfair Display", Georgia, Cambria, "Times New Roman", serif, Georgia, serif;
+  /* fontSizes */
+  --font-size-001: 12px;
+  --font-size-002: 14px;
+  --font-size-003: 16px;
+  --font-size-004: 18px;
+  --font-size-005: 20px;
+  /* fontWeights */
+  --font-weight-001: 400;
+  --font-weight-002: 500;
+  --font-weight-003: 600;
+  --font-weight-004: 700;
+  /* lineHeights */
+  --line-height-001: 24px;
+  --line-height-002: 16px;
+  --line-height-003: 28px;
+  --line-height-004: 19.5px;
+  --line-height-005: 20px;
+  /* spacing */
+  --space-001: 4px;
+  --space-002: 6px;
+  --space-003: 8px;
+  --space-004: 10px;
+  --space-005: 12px;
+  --space-006: 14px;
+  --space-007: 16px;
+  --space-008: 20px;
+  --space-009: 24px;
+  --space-010: 28px;
+  --space-011: 32px;
+  /* radii */
+  --radius-001: 16px;
+  --radius-002: 20px;
+  --radius-003: 28px;
+  --radius-004: 9999px;
+  /* shadows */
+  --shadow-001: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(153, 27, 27, 0.1) 0px 4px 20px -2px;
+  /* breakpoints */
+  --bp-375: 375px;
+  --bp-768: 768px;
+  --bp-1280: 1280px;
+  --bp-1920: 1920px;
+}
+
+:root {
+  --clr-0: rgba(0, 0, 0, 0);
+  --clr-1: rgba(217, 155, 38, 0.42);
+  --clr-2: rgb(127, 29, 29);
+  --clr-3: rgb(69, 10, 10);
+  --clr-4: rgb(220, 38, 38);
+  --clr-5: rgb(253, 236, 236);
+  --clr-6: rgba(255, 255, 255, 0.1);
+  --clr-7: rgba(255, 255, 255, 0.95);
+  --clr-8: rgba(255, 255, 255, 0.8);
+  --clr-9: rgba(255, 255, 255, 0.75);
+  --clr-10: rgb(254, 242, 242);
+  --clr-11: rgba(254, 226, 226, 0.8);
+  --clr-12: rgb(16, 16, 16);
+}
+
+@layer base {
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid currentColor; }
+html { -webkit-text-size-adjust: 100%; line-height: normal; }
+body { margin: 0; }
+ul, ol, menu { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea, optgroup { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; margin: 0; text-align: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+table { border-collapse: separate; border-spacing: 0; }
+img, picture, video, canvas, svg { display: inline-block; }
+/* Lottie runtime fit: the player re-mounts its svg/canvas into an absolute overlay that fills
+   the host's captured (per-viewport, definite) box. Force that runtime media to fit the box so
+   an aspect-mismatched viewBox (e.g. a portrait animation in a shorter, letterboxed source box)
+   can't inflate past the pinned height. Scoped to the runtime-marked host only. */
+[data-ditto-lottie] > div > svg, [data-ditto-lottie] > div > canvas { width: 100%; height: 100%; display: block; }
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+/* Neutralize UA text defaults to inherit so the generator's default-skipping is
+   correct: a property equal to its inherited value is simply not emitted. */
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+b, strong, th { font-weight: inherit; }
+em, i, cite, var, dfn, address, q { font-style: inherit; }
+small, big, sub, sup { font-size: inherit; }
+sub, sup { vertical-align: inherit; }
+code, kbd, samp, pre, tt, var { font-family: inherit; font-size: inherit; }
+mark { background-color: transparent; color: inherit; }
+abbr[title] { text-decoration: none; }
+fieldset, legend { min-width: 0; }
+
+/* fonts */
+
+html { background: rgb(255, 248, 247); }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+html, body { overflow-x: clip; }
+}

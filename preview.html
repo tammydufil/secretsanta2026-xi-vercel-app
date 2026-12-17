@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+<title>Tolaram Secret Santa 2026 — Ho Ho Ho! Less guessing. More gifting.</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid currentColor; }
+html { -webkit-text-size-adjust: 100%; line-height: normal; }
+body { margin: 0; }
+ul, ol, menu { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea, optgroup { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; margin: 0; text-align: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+table { border-collapse: separate; border-spacing: 0; }
+img, picture, video, canvas, svg { display: inline-block; }
+/* Lottie runtime fit: the player re-mounts its svg/canvas into an absolute overlay that fills
+   the host's captured (per-viewport, definite) box. Force that runtime media to fit the box so
+   an aspect-mismatched viewBox (e.g. a portrait animation in a shorter, letterboxed source box)
+   can't inflate past the pinned height. Scoped to the runtime-marked host only. */
+[data-ditto-lottie] > div > svg, [data-ditto-lottie] > div > canvas { width: 100%; height: 100%; display: block; }
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+/* Neutralize UA text defaults to inherit so the generator's default-skipping is
+   correct: a property equal to its inherited value is simply not emitted. */
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+b, strong, th { font-weight: inherit; }
+em, i, cite, var, dfn, address, q { font-style: inherit; }
+small, big, sub, sup { font-size: inherit; }
+sub, sup { vertical-align: inherit; }
+code, kbd, samp, pre, tt, var { font-family: inherit; font-size: inherit; }
+mark { background-color: transparent; color: inherit; }
+abbr[title] { text-decoration: none; }
+fieldset, legend { min-width: 0; }
+
+/* fonts */
+
+
+/* tokens */
+:root {
+  --background: rgb(255, 248, 247);
+  --foreground: rgb(42, 18, 21);
+  --primary: rgb(153, 27, 27);
+  --accent: rgba(153, 27, 27, 0.14);
+  --border: rgb(229, 231, 235);
+  --muted-foreground: rgb(110, 74, 79);
+  --surface: rgba(255, 255, 255, 0.15);
+  --color-001: rgb(255, 255, 255);
+  --color-002: rgba(220, 38, 38, 0.22);
+  --color-003: rgba(153, 27, 27, 0.1);
+  --color-004: rgb(185, 28, 28);
+  --color-005: rgba(153, 27, 27, 0.25);
+  --color-006: rgb(229, 169, 60);
+  --color-007: rgba(255, 255, 255, 0.85);
+}
+
+:root {
+  /* fonts */
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif, system-ui, -apple-system, sans-serif;
+  --font-001: "Playfair Display", Georgia, Cambria, "Times New Roman", serif, Georgia, serif;
+  /* fontSizes */
+  --font-size-001: 12px;
+  --font-size-002: 14px;
+  --font-size-003: 16px;
+  --font-size-004: 18px;
+  --font-size-005: 20px;
+  /* fontWeights */
+  --font-weight-001: 400;
+  --font-weight-002: 500;
+  --font-weight-003: 600;
+  --font-weight-004: 700;
+  /* lineHeights */
+  --line-height-001: 24px;
+  --line-height-002: 16px;
+  --line-height-003: 28px;
+  --line-height-004: 19.5px;
+  --line-height-005: 20px;
+  /* spacing */
+  --space-001: 4px;
+  --space-002: 6px;
+  --space-003: 8px;
+  --space-004: 10px;
+  --space-005: 12px;
+  --space-006: 14px;
+  --space-007: 16px;
+  --space-008: 20px;
+  --space-009: 24px;
+  --space-010: 28px;
+  --space-011: 32px;
+  /* radii */
+  --radius-001: 16px;
+  --radius-002: 20px;
+  --radius-003: 28px;
+  --radius-004: 9999px;
+  /* shadows */
+  --shadow-001: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(153, 27, 27, 0.1) 0px 4px 20px -2px;
+  /* breakpoints */
+  --bp-375: 375px;
+  --bp-768: 768px;
+  --bp-1280: 1280px;
+  --bp-1920: 1920px;
+}
+
+
+/* page base */
+html { background: rgb(255, 248, 247); }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+html, body { overflow-x: clip; }
+
+/* nodes */
+@keyframes santaFloat { 
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+@keyframes snowfall { 
+  0% { transform: translate3d(0px, -10vh, 0px) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.85; }
+  90% { opacity: 0.75; }
+  100% { transform: translate3d(28px, 108vh, 0px) rotate(1turn); opacity: 0; }
+}
+
+.cn0{min-height:100vh;display:block;color:var(--foreground);font-family:var(--font-body);font-size:var(--font-size-003);font-weight:var(--font-weight-001);font-style:normal;line-height:var(--line-height-001);letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;white-space:normal;word-break:normal;overflow-wrap:normal;text-indent:0px;text-shadow:none;font-variant-caps:normal;font-feature-settings:"cv02", "cv03", "cv04", "cv11";list-style-position:outside;writing-mode:horizontal-tb;direction:ltr;background-color:var(--background)}
+.cn1{height:100%;display:block;position:fixed;top:0px;right:0px;left:0px;z-index:40;overflow-x:hidden;overflow-y:hidden;pointer-events:none}
+.cn2{width:10px;height:21px;display:block;position:fixed;top:-64px;left:51.1875px;opacity:0.468234;color:var(--color-002);font-size:var(--font-size-002);line-height:21px;animation-name:snowfall;animation-duration:13s;animation-timing-function:linear;animation-iteration-count:infinite;pointer-events:none}
+.cn3{width:12px;height:27px;display:block;position:fixed;top:-64px;left:140.797px;opacity:0.77253;color:var(--color-002);font-size:var(--font-size-004);line-height:27px;animation-name:snowfall;animation-duration:16s;animation-timing-function:linear;animation-delay:2.2s;animation-iteration-count:infinite;pointer-events:none}
+.cn4{width:8px;height:18px;display:block;position:fixed;top:-64px;left:243.188px;opacity:0.757771;color:var(--color-002);font-size:var(--font-size-001);line-height:18px;animation-name:snowfall;animation-duration:11s;animation-timing-function:linear;animation-delay:4.5s;animation-iteration-count:infinite;pointer-events:none}
+.cn5{width:14px;height:30px;display:block;position:fixed;top:-64px;left:345.594px;opacity:0.774888;color:var(--color-002);font-size:var(--font-size-005);line-height:30px;animation-name:snowfall;animation-duration:18s;animation-timing-function:linear;animation-delay:1.1s;animation-iteration-count:infinite;pointer-events:none}
+.cn6{width:9px;height:19.5px;display:block;position:fixed;top:-64px;left:448px;opacity:0.793606;color:var(--color-002);font-size:13px;line-height:var(--line-height-004);animation-name:snowfall;animation-duration:14s;animation-timing-function:linear;animation-delay:6s;animation-iteration-count:infinite;pointer-events:none}
+.cn7{width:11px;height:24px;display:block;position:fixed;top:-64px;left:563.188px;opacity:0.774032;color:var(--color-002);animation-name:snowfall;animation-duration:15s;animation-timing-function:linear;animation-delay:3.1s;animation-iteration-count:infinite;pointer-events:none}
+.cn8{width:8px;height:18px;display:block;position:fixed;top:-64px;left:678.391px;opacity:0.64892;color:var(--color-002);font-size:var(--font-size-001);line-height:18px;animation-name:snowfall;animation-duration:12s;animation-timing-function:linear;animation-delay:0.8s;animation-iteration-count:infinite;pointer-events:none}
+.cn9{width:13px;height:28.5px;display:block;position:fixed;top:-64px;left:793.594px;opacity:0.799881;color:var(--color-002);font-size:19px;line-height:28.5px;animation-name:snowfall;animation-duration:17s;animation-timing-function:linear;animation-delay:5.2s;animation-iteration-count:infinite;pointer-events:none}
+.cn10{width:10px;height:21px;display:block;position:fixed;top:-64px;left:908.797px;opacity:0.757537;color:var(--color-002);font-size:var(--font-size-002);line-height:21px;animation-name:snowfall;animation-duration:13s;animation-timing-function:linear;animation-delay:2.8s;animation-iteration-count:infinite;pointer-events:none}
+.cn11{width:12px;height:25.5px;display:block;position:fixed;top:-64px;left:1011.19px;opacity:0.813155;color:var(--color-002);font-size:17px;line-height:25.5px;animation-name:snowfall;animation-duration:16s;animation-timing-function:linear;animation-delay:7.4s;animation-iteration-count:infinite;pointer-events:none}
+.cn12{width:9px;height:19.5px;display:block;position:fixed;top:-64px;left:1113.59px;opacity:0.0822531;color:var(--color-002);font-size:13px;line-height:var(--line-height-004);animation-name:snowfall;animation-duration:12s;animation-timing-function:linear;animation-delay:1.6s;animation-iteration-count:infinite;pointer-events:none}
+.cn13{width:11px;height:24px;display:block;position:fixed;top:-64px;left:1203.19px;opacity:0.782366;color:var(--color-002);animation-name:snowfall;animation-duration:15s;animation-timing-function:linear;animation-delay:4.1s;animation-iteration-count:infinite;pointer-events:none}
+.cn14{height:100%;min-height:100vh;display:block;position:relative;top:0px;right:0px;bottom:0px;left:0px;background-color:var(--background)}
+.cn15{height:64px;display:block;position:sticky;top:0px;z-index:30;color:var(--color-001);background-color:var(--primary);box-shadow:var(--shadow-001)}
+.cn16{height:64px;display:flex;max-width:1024px;margin-right:auto;margin-left:auto;padding-right:var(--space-009);padding-left:var(--space-009);justify-content:space-between;align-items:center}
+.cn17{height:44px;display:flex;align-items:center;row-gap:var(--space-004);column-gap:var(--space-004);cursor:pointer}
+.cn18{width:36px;height:36px;border-width:2px;border-style:solid;border-color:var(--border);display:flex;border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);justify-content:center;align-items:center;flex-shrink:0;font-size:var(--font-size-004);line-height:var(--line-height-003);background-image:linear-gradient(to right bottom, rgb(185, 28, 28), rgb(127, 29, 29));box-shadow:rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(217, 155, 38, 0.42) 0px 6px 24px -4px;animation-name:santaFloat;animation-duration:3.4s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.cn19{height:44px;display:block}
+.cn20{display:block;font-family:var(--font-001);font-size:var(--font-size-005);font-weight:var(--font-weight-004);line-height:var(--line-height-005);letter-spacing:-0.5px}
+.cn21{display:inline;color:var(--color-006);font-size:10px;font-weight:var(--font-weight-003);line-height:15px;letter-spacing:1px;text-transform:uppercase}
+.cn22{height:36px;display:block;cursor:pointer}
+.cn23{height:36px;display:inline-flex;padding-right:var(--space-006);padding-left:var(--space-006);border-top-left-radius:var(--radius-001);border-top-right-radius:var(--radius-001);border-bottom-right-radius:var(--radius-001);border-bottom-left-radius:var(--radius-001);justify-content:center;align-items:center;row-gap:var(--space-002);column-gap:var(--space-002);color:rgb(69, 10, 10);font-size:var(--font-size-002);font-weight:var(--font-weight-003);line-height:var(--line-height-005);text-align:center;background-color:var(--color-006);box-shadow:rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(217, 155, 38, 0.42) 0px 6px 24px -4px}
+.cn24{display:block;max-width:1024px;margin-right:auto;margin-left:auto;padding-top:48px;padding-right:var(--space-009);padding-bottom:80px;padding-left:var(--space-009)}
+.cn25{height:510px;display:grid;align-items:center;row-gap:40px;column-gap:40px;grid-template-rows:510px;grid-template-columns:repeat(12, minmax(0, 1fr))}
+.cn26{height:510px;display:block;grid-column-start:span 7;grid-column-end:span 7}
+.cn27{height:28px;display:inline-flex;padding-top:var(--space-002);padding-right:var(--space-006);padding-bottom:var(--space-002);padding-left:var(--space-006);border-top-left-radius:var(--radius-004);border-top-right-radius:var(--radius-004);border-bottom-right-radius:var(--radius-004);border-bottom-left-radius:var(--radius-004);align-items:center;row-gap:var(--space-001);column-gap:var(--space-001);color:rgb(127, 29, 29);font-size:var(--font-size-001);font-weight:var(--font-weight-002);line-height:var(--line-height-002)}
+.cn28{display:block;margin-top:var(--space-009);color:var(--primary);font-family:var(--font-001);font-size:48px;font-weight:var(--font-weight-004);line-height:48px;letter-spacing:-1.2px}
+.cn29{display:inline;color:rgb(220, 38, 38);font-style:italic}
+.cn30{width:100%;max-width:512px;height:78px;display:block;margin-top:var(--space-009);color:var(--muted-foreground);line-height:26px}
+.cn31{display:inline;font-weight:var(--font-weight-004)}
+.cn32{display:flex;margin-top:var(--space-009);padding-top:var(--space-001);row-gap:var(--space-005);column-gap:var(--space-005)}
+.cn33{height:54px;display:block;cursor:pointer}
+.cn34{width:100%;height:52px;display:inline-flex;padding-top:var(--space-006);padding-right:var(--space-009);padding-bottom:var(--space-006);padding-left:var(--space-009);border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);justify-content:center;align-items:center;row-gap:var(--space-004);column-gap:var(--space-004);color:var(--color-001);font-weight:var(--font-weight-002);text-align:center;background-color:var(--primary);box-shadow:var(--shadow-001)}
+.cn35{width:auto;height:16px;display:block;overflow-x:hidden;overflow-y:hidden;vertical-align:middle}
+.cn36{height:54px;display:block;cursor:pointer}
+.cn37{width:100%;height:54px;border-width:1px;border-style:solid;border-color:var(--color-005);display:inline-flex;padding-top:var(--space-006);padding-right:var(--space-009);padding-bottom:var(--space-006);padding-left:var(--space-009);border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);justify-content:center;align-items:center;row-gap:var(--space-004);column-gap:var(--space-004);color:var(--primary);font-weight:var(--font-weight-002);text-align:center}
+.cn38{width:100%;max-width:448px;display:block;margin-top:var(--space-009);padding-top:var(--space-003)}
+.cn39{height:54px;border-width:1px;border-style:solid;border-color:var(--accent);display:flex;padding-top:var(--space-003);padding-right:var(--space-003);padding-bottom:var(--space-003);padding-left:var(--space-003);border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);row-gap:var(--space-003);column-gap:var(--space-003);background-color:var(--color-001);box-shadow:var(--shadow-001)}
+.cn40{width:1px;height:1px;display:block;position:absolute;min-width:0px;margin-top:-1px;margin-right:-1px;margin-bottom:-1px;margin-left:-1px;overflow-x:hidden;overflow-y:hidden;white-space:nowrap;text-wrap:nowrap;cursor:default}
+.cn41{width:300px;height:36px;display:block;padding-top:var(--space-003);padding-right:var(--space-005);padding-bottom:var(--space-003);padding-left:var(--space-005);flex-grow:1;flex-basis:0%;overflow-x:clip;overflow-y:clip;font-size:var(--font-size-002);line-height:var(--line-height-005);cursor:text}
+.cn41::placeholder{color:rgb(156, 163, 175)}
+.cn42{height:36px;display:flex;padding-right:var(--space-006);padding-left:var(--space-006);border-top-left-radius:var(--radius-001);border-top-right-radius:var(--radius-001);border-bottom-right-radius:var(--radius-001);border-bottom-left-radius:var(--radius-001);justify-content:center;align-items:center;row-gap:var(--space-002);column-gap:var(--space-002);color:var(--primary);font-size:var(--font-size-002);line-height:var(--line-height-005);text-align:center;background-color:rgb(253, 236, 236);cursor:pointer}
+.cn43{width:auto;height:14px;display:block;overflow-x:hidden;overflow-y:hidden;vertical-align:middle}
+.cn44{display:flex;margin-top:var(--space-009);padding-top:var(--space-001);flex-wrap:wrap;align-items:center;row-gap:var(--space-003);column-gap:var(--space-008);color:var(--muted-foreground);font-size:var(--font-size-001);line-height:var(--line-height-002)}
+.cn45{height:16px;display:flex;align-items:center;row-gap:var(--space-002);column-gap:var(--space-002)}
+.cn46{width:auto;height:16px;display:block;overflow-x:hidden;overflow-y:hidden;vertical-align:middle;color:var(--color-004)}
+.cn47{height:16px;display:flex;align-items:center;row-gap:var(--space-002);column-gap:var(--space-002)}
+.cn48{width:auto;height:16px;display:block;overflow-x:hidden;overflow-y:hidden;vertical-align:middle;color:var(--color-004)}
+.cn49{height:16px;display:flex;align-items:center;row-gap:var(--space-002);column-gap:var(--space-002)}
+.cn50{width:auto;height:16px;display:block;overflow-x:hidden;overflow-y:hidden;vertical-align:middle;color:var(--color-004)}
+.cn51{display:block;grid-column-start:span 5;grid-column-end:span 5}
+.cn52{height:413px;border-width:2px;border-style:solid;border-color:var(--border);display:block;position:relative;top:0px;right:0px;bottom:0px;left:0px;padding-top:var(--space-010);padding-right:var(--space-010);padding-bottom:var(--space-010);padding-left:var(--space-010);border-top-left-radius:32px;border-top-right-radius:32px;border-bottom-right-radius:32px;border-bottom-left-radius:32px;overflow-x:hidden;overflow-y:hidden;color:var(--color-001);background-image:linear-gradient(to right bottom, rgb(153, 27, 27), rgb(127, 29, 29), rgb(69, 10, 10));box-shadow:rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(153, 27, 27, 0.18) 0px 12px 32px -4px}
+.cn53{width:120px;height:96px;display:block;position:absolute;top:-48px;right:-48px;opacity:0.15;font-size:96px;line-height:96px;pointer-events:none}
+.cn54{display:flex;position:relative;top:0px;right:0px;bottom:0px;left:0px;margin-top:var(--space-008);justify-content:space-between;align-items:center}
+.cn55{display:block;color:var(--color-006);font-size:var(--font-size-001);font-weight:var(--font-weight-003);line-height:var(--line-height-002);letter-spacing:1.2px;text-transform:uppercase}
+.cn56{display:block;padding-top:var(--space-001);padding-right:var(--space-005);padding-bottom:var(--space-001);padding-left:var(--space-005);border-top-left-radius:var(--radius-004);border-top-right-radius:var(--radius-004);border-bottom-right-radius:var(--radius-004);border-bottom-left-radius:var(--radius-004);font-size:var(--font-size-001);line-height:var(--line-height-002);background-color:var(--surface)}
+.cn57{display:block;position:relative;top:0px;right:0px;bottom:0px;left:0px;margin-top:var(--space-008);padding-top:var(--space-007);padding-right:var(--space-007);padding-bottom:var(--space-007);padding-left:var(--space-007);border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);color:var(--foreground);background-color:var(--background);box-shadow:var(--shadow-001)}
+.cn58{display:block;color:var(--color-004);font-size:var(--font-size-001);font-weight:var(--font-weight-003);line-height:var(--line-height-002);letter-spacing:0.6px;text-transform:uppercase}
+.cn59{display:block;margin-top:var(--space-003);font-family:var(--font-001);font-size:var(--font-size-005);font-weight:var(--font-weight-004);line-height:var(--line-height-003)}
+.cn60{display:block;margin-top:var(--space-003);color:var(--muted-foreground);font-size:var(--font-size-001);line-height:var(--line-height-004)}
+.cn61{border-width:1px;border-style:solid;border-color:var(--surface);display:block;position:relative;top:0px;right:0px;bottom:0px;left:0px;margin-top:var(--space-008);padding-top:var(--space-007);padding-right:var(--space-007);padding-bottom:var(--space-007);padding-left:var(--space-007);border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);background-color:rgba(255, 255, 255, 0.1)}
+.cn62{display:block;color:var(--color-006);font-size:11px;line-height:16.5px;letter-spacing:0.55px;text-transform:uppercase}
+.cn63{display:block;margin-top:var(--space-002);color:rgba(255, 255, 255, 0.95);font-size:var(--font-size-002);line-height:var(--line-height-005)}
+.cn64{display:block;margin-top:var(--space-002);color:rgba(255, 255, 255, 0.8);font-size:var(--font-size-001);line-height:var(--line-height-002);text-align:right}
+.cn65{border-top-width:1px;border-top-style:solid;border-top-color:var(--color-003);border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:var(--color-003);display:block;padding-top:56px;padding-bottom:56px}
+.cn66{display:block;max-width:1024px;margin-right:auto;margin-left:auto;padding-right:var(--space-009);padding-left:var(--space-009)}
+.cn67{display:block}
+.cn68{display:block;color:var(--color-004);font-size:var(--font-size-001);font-weight:var(--font-weight-003);line-height:var(--line-height-002);letter-spacing:1.2px;text-transform:uppercase}
+.cn69{display:block;margin-top:var(--space-001);color:var(--primary);font-family:var(--font-001);font-size:30px;font-weight:var(--font-weight-004);line-height:36px}
+.cn70{display:grid;margin-top:var(--space-011);row-gap:var(--space-007);column-gap:var(--space-007);grid-template-rows:216.5px;grid-template-columns:repeat(auto-fit, minmax(231px, 1fr))}
+.cn71{border-width:1px;border-style:solid;border-color:var(--accent);display:block;padding-top:var(--space-008);padding-right:var(--space-008);padding-bottom:var(--space-008);padding-left:var(--space-008);border-top-left-radius:var(--radius-003);border-top-right-radius:var(--radius-003);border-bottom-right-radius:var(--radius-003);border-bottom-left-radius:var(--radius-003);background-color:var(--color-001);box-shadow:var(--shadow-001)}
+.cn72{width:40px;height:40px;display:flex;border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);justify-content:center;align-items:center;color:var(--primary);background-color:var(--color-003)}
+.cn73{width:auto;height:20px;display:block;overflow-x:hidden;overflow-y:hidden;vertical-align:middle}
+.cn74{display:block;margin-top:var(--space-004);font-family:var(--font-001);font-size:var(--font-size-004);font-weight:var(--font-weight-004);line-height:var(--line-height-003)}
+.cn75{display:block;margin-top:var(--space-004);color:var(--muted-foreground);font-size:var(--font-size-001);line-height:var(--line-height-004)}
+.cn76{border-width:1px;border-style:solid;border-color:var(--accent);display:block;padding-top:var(--space-008);padding-right:var(--space-008);padding-bottom:var(--space-008);padding-left:var(--space-008);border-top-left-radius:var(--radius-003);border-top-right-radius:var(--radius-003);border-bottom-right-radius:var(--radius-003);border-bottom-left-radius:var(--radius-003);background-color:var(--color-001);box-shadow:var(--shadow-001)}
+.cn77{width:40px;height:40px;display:flex;border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);justify-content:center;align-items:center;color:var(--primary);background-color:var(--color-003)}
+.cn78{width:auto;height:20px;display:block;overflow-x:hidden;overflow-y:hidden;vertical-align:middle}
+.cn79{display:block;margin-top:var(--space-004);font-family:var(--font-001);font-size:var(--font-size-004);font-weight:var(--font-weight-004);line-height:var(--line-height-003)}
+.cn80{display:block;margin-top:var(--space-004);color:var(--muted-foreground);font-size:var(--font-size-001);line-height:var(--line-height-004)}
+.cn81{border-width:1px;border-style:solid;border-color:var(--accent);display:block;padding-top:var(--space-008);padding-right:var(--space-008);padding-bottom:var(--space-008);padding-left:var(--space-008);border-top-left-radius:var(--radius-003);border-top-right-radius:var(--radius-003);border-bottom-right-radius:var(--radius-003);border-bottom-left-radius:var(--radius-003);background-color:var(--color-001);box-shadow:var(--shadow-001)}
+.cn82{width:40px;height:40px;display:flex;border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);justify-content:center;align-items:center;color:var(--primary);background-color:var(--color-003)}
+.cn83{width:auto;height:20px;display:block;overflow-x:hidden;overflow-y:hidden;vertical-align:middle}
+.cn84{display:block;margin-top:var(--space-004);font-family:var(--font-001);font-size:var(--font-size-004);font-weight:var(--font-weight-004);line-height:var(--line-height-003)}
+.cn85{display:block;margin-top:var(--space-004);color:var(--muted-foreground);font-size:var(--font-size-001);line-height:var(--line-height-004)}
+.cn86{border-width:1px;border-style:solid;border-color:var(--accent);display:block;padding-top:var(--space-008);padding-right:var(--space-008);padding-bottom:var(--space-008);padding-left:var(--space-008);border-top-left-radius:var(--radius-003);border-top-right-radius:var(--radius-003);border-bottom-right-radius:var(--radius-003);border-bottom-left-radius:var(--radius-003);background-color:var(--color-001);box-shadow:var(--shadow-001)}
+.cn87{width:40px;height:40px;display:flex;border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);justify-content:center;align-items:center;color:var(--primary);background-color:var(--color-003)}
+.cn88{width:auto;height:20px;display:block;overflow-x:hidden;overflow-y:hidden;vertical-align:middle}
+.cn89{display:block;margin-top:var(--space-004);font-family:var(--font-001);font-size:var(--font-size-004);font-weight:var(--font-weight-004);line-height:var(--line-height-003)}
+.cn90{display:block;margin-top:var(--space-004);color:var(--muted-foreground);font-size:var(--font-size-001);line-height:var(--line-height-004)}
+.cn91{display:block;padding-top:var(--space-011);padding-bottom:var(--space-011);color:var(--color-001);background-color:rgb(127, 29, 29)}
+.cn92{height:28px;display:flex;max-width:1024px;margin-right:auto;margin-left:auto;padding-right:var(--space-009);padding-left:var(--space-009);justify-content:space-between;align-items:center;row-gap:var(--space-007);column-gap:var(--space-007);font-size:var(--font-size-001);line-height:var(--line-height-002)}
+.cn93{height:28px;display:block}
+.cn94{display:inline;font-family:var(--font-001);font-size:var(--font-size-004);font-weight:var(--font-weight-004);line-height:var(--line-height-003)}
+.cn95{display:inline;color:rgba(255, 255, 255, 0.75)}
+.cn96{height:16px;display:flex;align-items:center;row-gap:var(--space-008);column-gap:var(--space-008);color:var(--color-007)}
+.cn97{display:block;cursor:pointer}
+.cn98{display:block;cursor:pointer}
+.cn99{display:block;cursor:pointer}
+
+@media (max-width: 571px) {
+.cn2{top:-64.96px;left:15px}
+.cn3{top:-64.96px;left:41.25px}
+.cn4{top:-64.96px;left:71.25px}
+.cn5{top:-64.96px;left:101.25px}
+.cn7{top:-64.96px;left:165px}
+.cn8{top:-64.96px;left:198.75px}
+.cn10{top:-64.96px;left:266.25px}
+.cn12{top:-64.96px;left:326.25px}
+.cn16{padding-right:var(--space-007);padding-left:var(--space-007)}
+.cn24{padding-right:var(--space-007);padding-bottom:64px;padding-left:var(--space-007)}
+.cn25{height:1103.78px;grid-template-rows:642.781px 421px;grid-template-columns:repeat(1, minmax(0, 1fr))}
+.cn26{height:642.781px;grid-column-start:initial;grid-column-end:initial}
+.cn28{font-size:36px;line-height:39.6px;letter-spacing:-0.9px}
+.cn30{height:104px}
+.cn32{flex-direction:column}
+.cn33{height:52px}
+.cn39{height:98px;flex-direction:column}
+.cn41{width:325px}
+.cn51{grid-column-start:initial;grid-column-end:initial}
+.cn52{height:421px;padding-top:var(--space-009);padding-right:var(--space-009);padding-bottom:var(--space-009);padding-left:var(--space-009)}
+.cn66{padding-right:var(--space-007);padding-left:var(--space-007)}
+.cn70{grid-template-rows:169px 169px 169px 169px}
+.cn92{height:60px;padding-right:var(--space-007);padding-left:var(--space-007);flex-direction:column}
+}
+
+@media (min-width: 572px) and (max-width: 1024px) {
+.cn2{top:-81.92px;left:30.7188px}
+.cn3{top:-81.92px;left:84.4688px}
+.cn4{top:-81.92px;left:145.906px}
+.cn5{top:-81.92px;left:207.359px}
+.cn6{top:-81.92px;left:268.797px}
+.cn7{top:-81.92px;left:337.906px}
+.cn8{top:-81.92px;left:407.031px}
+.cn9{top:-81.92px;left:476.156px}
+.cn10{top:-81.92px;left:545.266px}
+.cn11{top:-81.92px;left:606.719px}
+.cn12{top:-81.92px;left:668.156px}
+.cn13{top:-81.92px;left:721.906px}
+.cn25{height:875.5px;grid-template-rows:462px 373.5px;grid-template-columns:repeat(1, minmax(0, 1fr))}
+.cn26{height:462px;grid-column-start:initial;grid-column-end:initial}
+.cn51{grid-column-start:initial;grid-column-end:initial}
+.cn52{height:373.5px}
+.cn70{grid-template-rows:169px 169px}
+}
+
+@media (min-width: 1601px) {
+.cn3{top:-86.4px;left:211.188px}
+.cn4{top:-86.4px;left:364.797px}
+.cn6{top:-86.4px;left:672px}
+.cn7{top:-86.4px;left:844.797px}
+.cn8{top:-86.4px;left:1017.59px}
+.cn9{top:-86.4px;left:1190.39px}
+.cn10{top:-86.4px;left:1363.19px}
+.cn11{top:-86.4px;left:1516.8px}
+.cn13{top:-86.4px;left:1804.8px}
+}
+
+</style>
+</head>
+<body class="cn0" data-cid="n0">
+    <div class="cn1" data-cid="n1" aria-hidden="true">
+      <span class="cn2" data-cid="n2">
+        ❄
+      </span>
+      <span class="cn3" data-cid="n3">
+        ❄
+      </span>
+      <span class="cn4" data-cid="n4">
+        ❄
+      </span>
+      <span class="cn5" data-cid="n5">
+        ❄
+      </span>
+      <span class="cn6" data-cid="n6">
+        ❄
+      </span>
+      <span class="cn7" data-cid="n7">
+        ❄
+      </span>
+      <span class="cn8" data-cid="n8">
+        ❄
+      </span>
+      <span class="cn9" data-cid="n9">
+        ❄
+      </span>
+      <span class="cn10" data-cid="n10">
+        ❄
+      </span>
+      <span class="cn11" data-cid="n11">
+        ❄
+      </span>
+      <span class="cn12" data-cid="n12">
+        ❄
+      </span>
+      <span class="cn13" data-cid="n13">
+        ❄
+      </span>
+    </div>
+    <div class="cn14" data-cid="n14">
+      <header class="cn15" data-cid="n15">
+        <div class="cn16" data-cid="n16">
+          <a class="cn17" data-cid="n17" href="https://secretsanta2026-xi.vercel.app/">
+            <div class="cn18" data-cid="n18" aria-hidden="true">
+              🎅
+            </div>
+            <div class="cn19" data-cid="n19">
+              <span class="cn20" data-cid="n20">
+                Tolaram Secret Santa
+              </span>
+              <span class="cn21" data-cid="n21">
+                ❄ Christmas 2026 Celebration ❄
+              </span>
+            </div>
+          </a>
+          <a class="cn22" data-cid="n22" href="https://secretsanta2026-xi.vercel.app/auth">
+            <div class="cn23" data-cid="n23">
+              Sign In
+            </div>
+          </a>
+        </div>
+      </header>
+      <section class="cn24" data-cid="n24">
+        <div class="cn25" data-cid="n25">
+          <div class="cn26" data-cid="n26">
+            <span class="cn27" data-cid="n27">
+              🎅 Tolaram Secret Santa — Christmas 2026
+            </span>
+            <h1 class="cn28" data-cid="n28">
+              Ho Ho Ho! Everyone has a secret. 
+              <span class="cn29" data-cid="n29">
+                Yours comes with a gift.
+              </span>
+            </h1>
+            <p class="cn30" data-cid="n30">
+              Welcome to 
+              <strong class="cn31" data-cid="n31">
+                Tolaram Secret Santa 2026
+              </strong>
+              ! Sign up to join the celebration, swipe your gift vibe, chat anonymously with your Santa, and count down together to our Christmas Grand Reveal.
+            </p>
+            <div class="cn32" data-cid="n32">
+              <a class="cn33" data-cid="n33" href="https://secretsanta2026-xi.vercel.app/auth?mode=register">
+                <div class="cn34" data-cid="n34">
+                  🎅 Join as Participant 
+                  <svg class="cn35" data-cid="n35" fill="none" height="24" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </div>
+              </a>
+              <a class="cn36" data-cid="n36" href="https://secretsanta2026-xi.vercel.app/auth">
+                <div class="cn37" data-cid="n37">
+                  Sign In (Participant / Admin)
+                </div>
+              </a>
+            </div>
+            <div class="cn38" data-cid="n38">
+              <form class="cn39" data-cid="n39">
+                <label class="cn40" data-cid="n40" for="join-code-input">
+                  Enter circle join code or invite link
+                </label>
+                <input class="cn41" data-cid="n41" id="join-code-input" placeholder="Have a join code? e.g. TOLARAM-2026" type="text" value="" />
+                <button class="cn42" data-cid="n42" type="submit">
+                  Join a Circle 
+                  <svg class="cn43" data-cid="n43" fill="none" height="24" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </button>
+              </form>
+            </div>
+            <div class="cn44" data-cid="n44">
+              <span class="cn45" data-cid="n45">
+                <svg class="cn46" data-cid="n46" fill="none" height="24" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                Verified Secret Matching
+              </span>
+              <span class="cn47" data-cid="n47">
+                <svg class="cn48" data-cid="n48" fill="none" height="24" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                Private Anonymous Chat
+              </span>
+              <span class="cn49" data-cid="n49">
+                <svg class="cn50" data-cid="n50" fill="none" height="24" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                Less guessing. More gifting.
+              </span>
+            </div>
+          </div>
+          <div class="cn51" data-cid="n51">
+            <div class="cn52" data-cid="n52">
+              <div class="cn53" data-cid="n53">
+                🎅
+              </div>
+              <div class="cn54" data-cid="n54">
+                <span class="cn55" data-cid="n55">
+                  🎄 Tolaram Secret Mission
+                </span>
+                <span class="cn56" data-cid="n56">
+                  ❄️ Snow &amp; Magic
+                </span>
+              </div>
+              <div class="cn57" data-cid="n57">
+                <p class="cn58" data-cid="n58">
+                  Your Secret Recipient’s Vibe
+                </p>
+                <p class="cn59" data-cid="n59">
+                  The Cozy Collector ✨
+                </p>
+                <p class="cn60" data-cid="n60">
+                  Loves specialty coffee, thoughtful books, and desk accessories. Prefers practical gifts and asked to avoid strong perfumes.
+                </p>
+              </div>
+              <div class="cn61" data-cid="n61">
+                <p class="cn62" data-cid="n62">
+                  Anonymous Chat · Secret Santa 🎅
+                </p>
+                <p class="cn63" data-cid="n63">
+                  “Ho ho ho! Do you prefer coffee beans or a thermal travel mug?”
+                </p>
+                <p class="cn64" data-cid="n64">
+                  “Coffee beans always win! ☕🎄”
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="cn65" data-cid="n65">
+        <div class="cn66" data-cid="n66">
+          <div class="cn67" data-cid="n67">
+            <p class="cn68" data-cid="n68">
+              ❄️ How Tolaram Secret Santa Works
+            </p>
+            <h2 class="cn69" data-cid="n69">
+              Four festive steps to Christmas joy
+            </h2>
+          </div>
+          <div class="cn70" data-cid="n70">
+            <div class="cn71" data-cid="n71">
+              <div class="cn72" data-cid="n72">
+                <svg class="cn73" data-cid="n73" fill="none" height="24" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path><circle cx="12" cy="12" r="10"></circle></svg>
+              </div>
+              <h3 class="cn74" data-cid="n74">
+                1. Swipe Your Gift Vibe
+              </h3>
+              <p class="cn75" data-cid="n75">
+                Swipe quick gift cards so your Secret Santa knows what makes you smile—no awkward guessing.
+              </p>
+            </div>
+            <div class="cn76" data-cid="n76">
+              <div class="cn77" data-cid="n77">
+                <svg class="cn78" data-cid="n78" fill="none" height="24" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+              </div>
+              <h3 class="cn79" data-cid="n79">
+                2. Chat Anonymously
+              </h3>
+              <p class="cn80" data-cid="n80">
+                Ask your recipient questions and reply to your Secret Santa while identities stay completely secret.
+              </p>
+            </div>
+            <div class="cn81" data-cid="n81">
+              <div class="cn82" data-cid="n82">
+                <svg class="cn83" data-cid="n83" fill="none" height="24" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+              </div>
+              <h3 class="cn84" data-cid="n84">
+                3. Trade Mystery Clues
+              </h3>
+              <p class="cn85" data-cid="n85">
+                Drop playful clues, complete Christmas challenges, and submit your Secret Santa prediction.
+              </p>
+            </div>
+            <div class="cn86" data-cid="n86">
+              <div class="cn87" data-cid="n87">
+                <svg class="cn88" data-cid="n88" fill="none" height="24" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>
+              </div>
+              <h3 class="cn89" data-cid="n89">
+                4. Christmas Grand Reveal
+              </h3>
+              <p class="cn90" data-cid="n90">
+                Unwrap your animated gift box when the countdown hits zero and share festive memories.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer class="cn91" data-cid="n91">
+        <div class="cn92" data-cid="n92">
+          <div class="cn93" data-cid="n93">
+            <span class="cn94" data-cid="n94">
+              🎅 Tolaram Secret Santa
+            </span>
+             
+            <span class="cn95" data-cid="n95">
+              — Christmas 2026
+            </span>
+          </div>
+          <div class="cn96" data-cid="n96">
+            <a class="cn97" data-cid="n97" href="https://secretsanta2026-xi.vercel.app/privacy">
+              Privacy Policy
+            </a>
+            <a class="cn98" data-cid="n98" href="https://secretsanta2026-xi.vercel.app/terms">
+              Terms
+            </a>
+            <a class="cn99" data-cid="n99" href="https://secretsanta2026-xi.vercel.app/auth">
+              Sign In
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+</body>
+</html>
